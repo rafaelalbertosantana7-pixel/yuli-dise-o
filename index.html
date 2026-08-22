@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yuli Diseño — Crea con IA</title>
+  <meta name="description" content="Yuli Diseño: crea imágenes, videos y contenido con inteligencia artificial.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">Y</div>
+        <div><strong>Yuli</strong><span>Diseño</span></div>
+      </div>
+
+      <button class="new-btn" onclick="newProject()">＋ Nuevo proyecto</button>
+
+      <nav class="main-nav">
+        <a class="active" href="#inicio"><span>⌂</span> Inicio</a>
+        <a href="#crear"><span>✦</span> Crear con IA</a>
+        <a href="#imagenes"><span>▧</span> Imágenes</a>
+        <a href="#videos"><span>▶</span> Videos</a>
+        <a href="#proyectos"><span>□</span> Proyectos</a>
+        <a href="#contacto"><span>◉</span> Contacto</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="upgrade">
+          <div class="spark">✦</div>
+          <strong>Desbloquea tu creatividad</strong>
+          <p>Más generaciones, videos y herramientas IA.</p>
+          <button onclick="showToast('La sección de planes estará disponible pronto.')">Ver planes</button>
+        </div>
+        <a href="#"><span>⚙</span> Configuración</a>
+      </div>
+    </aside>
+
+    <main class="main" id="inicio">
+      <header class="topbar">
+        <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+        <div class="breadcrumb">Estudio creativo <span>/</span> Inicio</div>
+        <div class="top-actions">
+          <a class="whatsapp-top" href="https://wa.me/573107603865?text=Hola%20Yuli%20Diseño%2C%20quiero%20información." target="_blank" rel="noopener">WhatsApp</a>
+          <button class="icon-btn" title="Notificaciones">♢</button>
+          <div class="avatar">YD</div>
+        </div>
+      </header>
+
+      <section class="hero" id="crear">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> Estudio creativo con IA</div>
+          <h1>Tu idea.<br><em>Tu creación.</em></h1>
+          <p>Convierte una simple descripción en imágenes, videos y contenido visual increíble.</p>
+        </div>
+
+        <div class="creator-card">
+          <div class="creator-tabs">
+            <button class="tab active" data-type="image">▧ Imagen</button>
+            <button class="tab" data-type="video">▶ Video</button>
+            <button class="tab" data-type="edit">✎ Editar</button>
+            <button class="tab" data-type="text">Aa Texto</button>
+          </div>
+
+          <textarea id="prompt" placeholder="Describe lo que quieres crear...&#10;&#10;Ejemplo: Una ciudad futurista bajo la lluvia, luces de neón, estilo cinematográfico, ultra detallado."></textarea>
+
+          <div class="creator-options">
+            <div class="chips">
+              <button onclick="addPrompt('estilo cinematográfico')">Cinematográfico</button>
+              <button onclick="addPrompt('ultra detallado')">Ultra detallado</button>
+              <button onclick="addPrompt('iluminación dramática')">Iluminación dramática</button>
+            </div>
+            <button class="create-btn" onclick="generate()">✦ Crear con IA</button>
+          </div>
+          <div class="generation-note">La generación de demostración funciona sin API. Conecta tu modelo de IA para producir contenido real.</div>
+        </div>
+      </section>
+
+      <section class="quick-section">
+        <div class="section-heading">
+          <div><span class="section-kicker">Empieza rápido</span><h2>¿Qué quieres crear?</h2></div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card image" onclick="selectType('image')"><div class="quick-icon">▧</div><strong>Imagen con IA</strong><span>Crea arte, fotos, productos y escenas.</span><b>→</b></button>
+          <button class="quick-card video" onclick="selectType('video')"><div class="quick-icon">▶</div><strong>Video corto</strong><span>Convierte ideas en clips para redes.</span><b>→</b></button>
+          <button class="quick-card edit" onclick="selectType('edit')"><div class="quick-icon">✎</div><strong>Editar imagen</strong><span>Transforma, mejora o cambia elementos.</span><b>→</b></button>
+          <button class="quick-card text" onclick="selectType('text')"><div class="quick-icon">Aa</div><strong>Contenido</strong><span>Prompts, guiones, captions e ideas.</span><b>→</b></button>
+        </div>
+      </section>
+
+      <section class="gallery" id="proyectos">
+        <div class="section-heading">
+          <div><span class="section-kicker">Inspiración</span><h2>Creaciones destacadas</h2></div>
+          <button class="view-all" onclick="showToast('Aquí aparecerá tu galería completa.')">Ver todo →</button>
+        </div>
+        <div class="gallery-grid">
+          <article class="art-card art-one"><div class="art-overlay"><span>Imagen IA</span><strong>Ciudad de neón</strong></div></article>
+          <article class="art-card art-two"><div class="art-overlay"><span>Imagen IA</span><strong>Retrato editorial</strong></div></article>
+          <article class="art-card art-three"><div class="art-overlay"><span>Video IA</span><strong>Horizonte futurista</strong></div></article>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contacto">
+        <div>
+          <span class="section-kicker">Hablemos</span>
+          <h2>¿Tienes una idea?</h2>
+          <p>Cuéntame qué quieres crear y llevemos tu proyecto al siguiente nivel con inteligencia artificial.</p>
+          <div class="location">⌖ Montería, Córdoba, Colombia</div>
+        </div>
+        <a class="whatsapp-main" href="https://wa.me/573107603865?text=Hola%20Yuli%20Diseño%2C%20quiero%20crear%20algo%20con%20IA." target="_blank" rel="noopener">
+          <span class="wa-icon">◉</span>
+          <span><small>Escríbeme directamente</small><strong>Hablar por WhatsApp →</strong></span>
+        </a>
+      </section>
+
+      <footer>
+        <span>© 2026 Yuli Diseño</span>
+        <span>⌖ Montería, Córdoba, Colombia</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
